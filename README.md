@@ -1,11 +1,11 @@
-# Hotel Orchard, Jharsuguda — Website Guide
+# HOTEL GREEN NEST, JHARSUGUDA — Website Guide
 
 This is a clean, simple static website built with plain **HTML, CSS, and vanilla JavaScript** — no build tools, Node.js, or frameworks required. You can open `index.html` directly in your browser or upload the whole folder to any web host (Netlify, Vercel, GitHub Pages, Hostinger, cPanel, etc.).
 
 ## Folder Structure
 
 ```text
-hotel-orchard-jharsuguda/
+hotel-green-nest/
 ├── index.html            # Home page
 ├── rooms.html            # Rooms & Suites with full details and tariffs
 ├── dining.html           # Tamarind Kitchen restaurant & The Brass Bar menus
@@ -55,15 +55,15 @@ No code changes are needed when you keep the same filenames.
   ```js
   const HOTEL_CONFIG = {
     whatsappNumber: "916645271000", // Digits only, with 91 country code
-    email: "reservations@hotelorchardjharsuguda.in",
-    name: "Hotel Orchard, Jharsuguda"
+    email: "reservations@hotelgreennestjharsuguda.in",
+    name: "HOTEL GREEN NEST, JHARSUGUDA"
   };
   ```
 - **Visible phone number, address & email**: Search across the `.html` files for:
-  - `Hotel Orchard`
+  - `Hotel Green Nest`
   - `+91 6645 271 000`
   - `Sarbahal Road`
-  - `reservations@hotelorchardjharsuguda.in`
+  - `reservations@hotelgreennestjharsuguda.in`
   Replace with your real details.
 
 ### 3. Update Room Prices & Menu Prices

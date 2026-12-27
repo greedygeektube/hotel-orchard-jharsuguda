@@ -1,5 +1,5 @@
 /* ==========================================================================
-   HOTEL ORCHARD, JHARSUGUDA — Site JavaScript
+   HOTEL GREEN NEST, JHARSUGUDA — Site JavaScript
    ==========================================================================
    Quick Edit Guide:
    - Update HOTEL_WHATSAPP_NUMBER below (digits only, with 91 country code)
@@ -9,8 +9,8 @@
 
 const HOTEL_CONFIG = {
   whatsappNumber: "916645271000", // Replace with your hotel's WhatsApp number
-  email: "reservations@hotelorchardjharsuguda.in",
-  name: "Hotel Orchard, Jharsuguda"
+  email: "reservations@hotelgreennestjharsuguda.in",
+  name: "HOTEL GREEN NEST, JHARSUGUDA"
 };
 
 document.addEventListener("DOMContentLoaded", () => {
