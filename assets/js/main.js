@@ -10,7 +10,7 @@
 const HOTEL_CONFIG = {
   whatsappNumber: "916645271000", // Replace with your hotel's WhatsApp number
   email: "reservations@hotelgreennestjharsuguda.in",
-  name: "HOTEL GREEN NEST, JHARSUGUDA"
+  name: "Hotel Green Nest, Jharsuguda"
 };
 
 document.addEventListener("DOMContentLoaded", () => {

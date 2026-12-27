@@ -1,4 +1,4 @@
-# HOTEL GREEN NEST, JHARSUGUDA — Website Guide
+# Hotel Green Nest, Jharsuguda — Website Guide
 
 This is a clean, simple static website built with plain **HTML, CSS, and vanilla JavaScript** — no build tools, Node.js, or frameworks required. You can open `index.html` directly in your browser or upload the whole folder to any web host (Netlify, Vercel, GitHub Pages, Hostinger, cPanel, etc.).
 
@@ -56,7 +56,7 @@ No code changes are needed when you keep the same filenames.
   const HOTEL_CONFIG = {
     whatsappNumber: "916645271000", // Digits only, with 91 country code
     email: "reservations@hotelgreennestjharsuguda.in",
-    name: "HOTEL GREEN NEST, JHARSUGUDA"
+    name: "Hotel Green Nest, Jharsuguda"
   };
   ```
 - **Visible phone number, address & email**: Search across the `.html` files for:
