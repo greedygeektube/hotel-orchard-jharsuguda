@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Photo Gallery — Hotel Orchard, Jharsuguda</title>
+  <meta name="description" content="Take a look inside Hotel Orchard, Jharsuguda — exterior, Deluxe & Executive rooms, Family Suite, Tamarind Kitchen restaurant, The Brass Bar, parking courtyard, and banquet hall." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Hotel Orchard Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <path d="M18 3C10.5 3 5 9.2 5 17.5V31h26V17.5C31 9.2 25.5 3 18 3Z" />
+          <path d="M18 10v16" />
+          <path d="M18 16c-3-1-5-3.2-5-6 3 0 5 2 5 6Z" />
+          <path d="M18 20c3-1 5-3.2 5-6-3 0-5 2-5 6Z" />
+          <path d="M11 31h14" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Hotel Orchard</span>
+          <span class="brand-sub">Jharsuguda</span>
+        </span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primaryNav">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="7" x2="21" y2="7" />
+          <line x1="3" y1="12" x2="21" y2="12" />
+          <line x1="3" y1="17" x2="21" y2="17" />
+        </svg>
+      </button>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links" id="primaryNav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="rooms.html">Rooms</a></li>
+          <li><a href="dining.html">Dining &amp; Bar</a></li>
+          <li><a href="amenities.html">Amenities</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+          <li><a href="contact.html" class="btn btn-primary btn-sm">Book a Stay</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= PAGE HERO ================= -->
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Photo Gallery</span>
+        <h1>A closer look around Hotel Orchard</h1>
+        <p>
+          Browse our rooms, dining room, bar lounge, private parking courtyard, and event space.
+          Click any photo to view it larger.
+        </p>
+      </div>
+    </section>
+
+    <!-- ================= GALLERY GRID ================= -->
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="group" aria-label="Filter gallery photos">
+          <button class="filter-btn active" type="button" data-filter="all">All Photos</button>
+          <button class="filter-btn" type="button" data-filter="rooms">Rooms</button>
+          <button class="filter-btn" type="button" data-filter="dining">Dining &amp; Bar</button>
+          <button class="filter-btn" type="button" data-filter="property">Property &amp; Events</button>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item" data-category="property">
+            <img src="assets/images/hero/hotel-exterior.jpg" alt="Hotel Orchard building exterior at dusk" />
+            <figcaption><strong>Hotel Exterior at Dusk</strong><span>Property</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="rooms">
+            <img src="assets/images/rooms/deluxe-room.jpg" alt="Deluxe Room king bed and writing desk" />
+            <figcaption><strong>Deluxe Room</strong><span>Rooms</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="rooms">
+            <img src="assets/images/rooms/executive-room.jpg" alt="Executive Room with walnut accent wall" />
+            <figcaption><strong>Executive Room</strong><span>Rooms</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="rooms">
+            <img src="assets/images/rooms/family-suite.jpg" alt="Family Suite lounge and bedroom" />
+            <figcaption><strong>Family Suite</strong><span>Rooms</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="dining">
+            <img src="assets/images/dining/restaurant.jpg" alt="Tamarind Kitchen dining room" />
+            <figcaption><strong>Tamarind Kitchen</strong><span>Dining</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="dining">
+            <img src="assets/images/dining/signature-food.jpg" alt="Odia and Indian dishes served in brassware" />
+            <figcaption><strong>Regional Table Spread</strong><span>Dining</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="dining">
+            <img src="assets/images/bar/bar-lounge.jpg" alt="The Brass Bar counter and lounge seating" />
+            <figcaption><strong>The Brass Bar</strong><span>Bar</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="dining">
+            <img src="assets/images/bar/cocktails.jpg" alt="Cocktail and citrus mocktail on bar counter" />
+            <figcaption><strong>Evening Pours</strong><span>Bar</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="property">
+            <img src="assets/images/amenities/parking.jpg" alt="Secured private parking courtyard" />
+            <figcaption><strong>Gated Guest Parking</strong><span>Property</span></figcaption>
+          </figure>
+
+          <figure class="gallery-item" data-category="property">
+            <img src="assets/images/amenities/banquet.jpg" alt="Banquet and conference hall setup" />
+            <figcaption><strong>Courtyard Banquet Hall</strong><span>Events</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= LIGHTBOX ================= -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" type="button" aria-label="Close image viewer">&times;</button>
+      <img src="" alt="" />
+      <p class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom: 1rem;">
+            <svg class="brand-mark" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M18 3C10.5 3 5 9.2 5 17.5V31h26V17.5C31 9.2 25.5 3 18 3Z" />
+              <path d="M18 10v16" />
+              <path d="M18 16c-3-1-5-3.2-5-6 3 0 5 2 5 6Z" />
+              <path d="M18 20c3-1 5-3.2 5-6-3 0-5 2-5 6Z" />
+              <path d="M11 31h14" />
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">Hotel Orchard</span>
+              <span class="brand-sub">Jharsuguda</span>
+            </span>
+          </a>
+          <p>
+            A boutique stay in Sarbahal offering comfortable rooms, regional dining,
+            an evening bar lounge, banquet hall, and secured parking.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="rooms.html">Rooms &amp; Suites</a></li>
+            <li><a href="dining.html">Restaurant &amp; Bar</a></li>
+            <li><a href="amenities.html">Amenities &amp; Parking</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Timings</h4>
+          <ul class="footer-links">
+            <li>Check-in: 12:00 PM</li>
+            <li>Check-out: 11:00 AM</li>
+            <li>Restaurant: 7:00 AM – 11:00 PM</li>
+            <li>The Brass Bar: 11:00 AM – 11:00 PM</li>
+            <li>Front Desk: Open 24 Hours</li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul class="footer-links">
+            <li>Sarbahal Road, Near Collectorate Chowk,<br />Jharsuguda, Odisha 768201</li>
+            <li><a href="tel:+916645271000">+91 6645 271 000</a></li>
+            <li><a href="mailto:reservations@hotelorchardjharsuguda.in">reservations@hotelorchardjharsuguda.in</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span data-year></span> Hotel Orchard, Jharsuguda. All rights reserved.</span>
+        <span>GST &amp; Corporate Billing Available</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
