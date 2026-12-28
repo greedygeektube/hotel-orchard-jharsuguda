@@ -1,0 +1,131 @@
+(module booking
+  (export
+    RoomType
+    GuestCount
+    Nights
+    BookingError
+    PriceQuote
+    BookingRequest
+    room-rate
+    room-max-guests
+    gst-rate-for
+    validate-booking
+    quote-stay)
+
+  (@intent
+    "Booking validation and GST pricing contracts for Hotel Green Nest, Jharsuguda")
+
+  (type RoomType (enum deluxe-room executive-room family-suite))
+
+  (type BookingError (enum invalid-nights invalid-guests exceeds-capacity))
+
+  (type GuestCount (Int 1 .. 4))
+
+  (type Nights (Int 1 .. 30))
+
+  (type RoomRateInr (Int 3200 .. 6200))
+
+  (type TariffInr (Int 0 ..))
+
+  (type GstPercent (Int 12 .. 18))
+
+  (type TotalInr (Int 0 ..))
+
+  (type BookingRequest (record
+      (room RoomType)
+      (guests GuestCount)
+      (nights Nights)))
+
+  (type PriceQuote (record
+      (nights Nights)
+      (base-total TotalInr)
+      (gst-rate GstPercent)
+      (gst-amount TotalInr)
+      (grand-total TotalInr)))
+
+  (const GST_STANDARD_PCT GstPercent 12)
+
+  (const GST_LUXURY_PCT GstPercent 18)
+
+  (const GST_LUXURY_THRESHOLD TariffInr 7500)
+
+  (fn room-rate ((room RoomType))
+    (@intent "Return the nightly tariff in INR (excl. GST) for a room type")
+    (@spec ((RoomType) -> RoomRateInr))
+    (@pure)
+    (@example ('deluxe-room) -> 3200)
+    (@example ('executive-room) -> 4400)
+    (@example ('family-suite) -> 6200)
+    (match room
+      ('deluxe-room 3200)
+      ('executive-room 4400)
+      ('family-suite 6200)))
+
+  (fn room-max-guests ((room RoomType))
+    (@intent "Return the maximum guest capacity for a room type")
+    (@spec ((RoomType) -> GuestCount))
+    (@pure)
+    (@example ('deluxe-room) -> 2)
+    (@example ('executive-room) -> 3)
+    (@example ('family-suite) -> 4)
+    (match room
+      ('deluxe-room 2)
+      ('executive-room 3)
+      ('family-suite 4)))
+
+  (fn gst-rate-for ((nightly TariffInr))
+    (@intent
+      "Return applicable Indian hotel GST percentage for a nightly tariff in INR")
+    (@spec ((TariffInr) -> GstPercent))
+    (@pure)
+    (@example (3200) -> 12)
+    (@example (6200) -> 12)
+    (@example (7500) -> 12)
+    (@example (7501) -> 18)
+    (if (<= nightly GST_LUXURY_THRESHOLD) GST_STANDARD_PCT GST_LUXURY_PCT))
+
+  (fn validate-booking ((room RoomType) (guests Int) (nights Int))
+    (@intent
+      "Validate room capacity and stay duration before preparing a booking inquiry")
+    (@spec ((RoomType Int Int) -> (Result Bool BookingError)))
+    (@pure)
+    (@example ('deluxe-room 2 1) -> (ok true))
+    (@example ('deluxe-room 2 30) -> (ok true))
+    (@example ('executive-room 3 2) -> (ok true))
+    (@example ('family-suite 4 3) -> (ok true))
+    (@example ('deluxe-room 2 0) -> (error 'invalid-nights))
+    (@example ('deluxe-room 2 31) -> (error 'invalid-nights))
+    (@example ('deluxe-room 0 1) -> (error 'invalid-guests))
+    (@example ('deluxe-room 3 1) -> (error 'exceeds-capacity))
+    (cond
+      ((< nights 1) (error 'invalid-nights))
+      ((> nights 30) (error 'invalid-nights))
+      ((< guests 1) (error 'invalid-guests))
+      ((> guests (room-max-guests room))
+        (error 'exceeds-capacity))
+      (else (ok true))))
+
+  (fn quote-stay ((room RoomType) (nights Nights))
+    (@intent
+      "Calculate base tariff, GST, and estimated grand total in INR for a stay")
+    (@spec ((RoomType Nights) -> PriceQuote))
+    (@pure)
+    (@post
+      {(. $result grand-total) == (+ (. $result base-total) (. $result gst-amount))})
+    (@post {(. $result base-total) == (* (room-rate room) nights)})
+    (@example ('deluxe-room 1) -> (PriceQuote 1 3200 12 384 3584))
+    (@example ('executive-room 2) -> (PriceQuote 2 8800 12 1056 9856))
+    (@example ('family-suite 3) -> (PriceQuote 3 18600 12 2232 20832))
+    (@example ('deluxe-room 30) -> (PriceQuote 30 96000 12 11520 107520))
+    (let ((rate (room-rate room))
+          (base (* rate nights))
+          (gst-pct (gst-rate-for rate))
+          (gst (/ (* base gst-pct) 100))
+          (total (+ base gst)))
+      (record-new
+        PriceQuote
+        (nights nights)
+        (base-total base)
+        (gst-rate gst-pct)
+        (gst-amount gst)
+        (grand-total total)))))
